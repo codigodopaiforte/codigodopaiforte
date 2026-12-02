@@ -10,83 +10,121 @@
 
 <link rel="canonical" href="https://codigodopaiforte.com.br/achados/">
 
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14171B;--ink-2:#1D2126;--paper:#F3F2EF;--card:#FFFFFF;--line:#DCDAD4;--text:#1B1D20;--muted:#686A6F;
---brass:#B8893A;--brass-2:#D4A954;--shopee:#C8502E;--serif:'Newsreader',Georgia,serif;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;}
+:root{
+  --bg:#0E0F11;--bg2:#16181B;--bg3:#1E2024;--line:#2C2E33;
+  --text:#F4F2EC;--muted:#A9A69E;--dim:#6E6C67;
+  --gold:#E8B03A;--gold2:#F6C95A;
+  --display:'Archivo Black','Archivo',system-ui,sans-serif;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+}
 *{box-sizing:border-box;margin:0;padding:0;}
-html{background:var(--paper);-webkit-text-size-adjust:100%;}
-body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.5;font-size:16px;}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.55;font-size:16px;overflow-x:hidden;}
 img{display:block;max-width:100%;}
 a{color:inherit;}
 button{font:inherit;}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px;}
-:focus-visible{outline:2px solid var(--brass-2);outline-offset:3px;}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;}
+.wrap{max-width:580px;margin:0 auto;padding:0 18px;}
 
-.top{background:var(--ink);color:#EDEBE6;padding:18px 0 34px;}
-.bar1{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#A9A7A1;margin-bottom:30px;}
-.bar1 a{text-decoration:none;color:#A9A7A1;}
-.bar1 .brand{display:flex;align-items:center;gap:10px;}
-.bar1 .brand i{display:block;width:18px;height:1px;background:var(--brass);}
-.top h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,11vw,56px);line-height:1.02;letter-spacing:-.6px;color:#F6F4EF;}
-.top .lead{font-size:17px;color:#B9B7B1;margin-top:14px;max-width:30em;}
-.top .lead b{color:#ECEAE4;font-weight:600;}
+/* topo */
+.hero{padding:22px 0 30px;background:radial-gradient(120% 70% at 50% 0%,#2B220E 0%,var(--bg) 64%);}
+.bar1{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);}
+.bar1 a{text-decoration:none;letter-spacing:.3px;text-transform:none;font-size:14px;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:2px;}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,12vw,60px);line-height:.95;letter-spacing:-1px;text-transform:uppercase;margin-bottom:16px;}
+.hero h1 span{display:block;color:var(--gold);}
+.hero .lead{font-size:17px;color:var(--muted);max-width:30em;}
+.hero .lead b{color:var(--text);font-weight:600;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;}
+.steps div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font-size:13px;line-height:1.35;color:var(--muted);}
+.steps b{display:block;font-family:var(--display);font-weight:400;color:var(--gold);font-size:13px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.2px;}
 
-.fbar{position:sticky;top:0;z-index:10;background:rgba(243,242,239,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-#filters{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:720px;margin:0 auto;scrollbar-width:none;}
+/* filtros */
+.fbar{position:sticky;top:0;z-index:20;background:rgba(14,15,17,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+#filters{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:580px;margin:0 auto;scrollbar-width:none;}
 #filters::-webkit-scrollbar{display:none;}
-.chip{flex:none;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer;}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#F6F4EF;}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#000;}
+.chip.esp{border-color:#7a5cc7;color:#cdb8ff;}
+.chip.esp.on{background:#7a5cc7;border-color:#7a5cc7;color:#fff;}
 
-.sec{padding:36px 0 8px;}
-.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;}
-.sec-title h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7.6vw,36px);line-height:1.1;letter-spacing:-.4px;}
-.sec-title span{font-size:13px;color:var(--muted);white-space:nowrap;}
-.sec .intro{font-size:15.5px;color:#45474B;margin-bottom:6px;max-width:34em;}
+/* seções */
+.sec{padding:34px 0 6px;}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.sec h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,7.4vw,34px);line-height:1;text-transform:uppercase;letter-spacing:-.4px;}
+.sec h2 span{color:var(--gold);}
+.count{font-size:13px;color:var(--dim);white-space:nowrap;}
+.intro{color:var(--muted);font-size:15.5px;margin-bottom:18px;}
 
-.group{margin-top:26px;}
-.group h3{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px;}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr);}}
-.item{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border-radius:12px;overflow:hidden;
-      box-shadow:0 1px 2px rgba(20,23,27,.06),0 8px 20px -14px rgba(20,23,27,.3);}
-.thumb{aspect-ratio:1/1;background:#F7F6F3;display:flex;align-items:center;justify-content:center;font-size:30px;}
-.thumb img{width:100%;height:100%;object-fit:cover;}
-.item-body{padding:11px 12px 13px;display:flex;flex-direction:column;flex:1;}
-.item-name{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.2;margin-bottom:4px;}
-.item-desc{font-size:12.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.item-cta{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--shopee);}
-
-.list{display:grid;gap:16px;margin-top:18px;}
-.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(20,23,27,.06),0 8px 24px -14px rgba(20,23,27,.3);}
-.card.destaque{outline:1.5px solid var(--brass-2);}
-.head{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;margin-bottom:14px;}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--brass-2);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;overflow:hidden;}
+/* marcas com cupom */
+.list{display:grid;gap:16px;}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;}
+.card.destaque{border-color:var(--gold);background:linear-gradient(180deg,#1B1912 0%,var(--bg2) 60%);}
+.card.esp{border-color:#7a5cc7;background:linear-gradient(180deg,#1A1524 0%,var(--bg2) 60%);}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);color:var(--gold);font-size:18px;flex:0 0 auto;overflow:hidden;}
 .logo img{width:100%;height:100%;object-fit:cover;}
-.name{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.1;}
-.tag{font-size:12.5px;color:var(--muted);}
-.badge{font-size:11.5px;font-weight:700;color:#16130D;background:var(--brass-2);border-radius:999px;padding:3px 10px;}
+.name{font-family:var(--display);font-size:21px;line-height:1.05;text-transform:uppercase;}
+.tag{font-size:13px;color:var(--muted);}
+.badge{margin-left:auto;background:var(--gold);color:#000;font-weight:800;font-size:12.5px;padding:5px 9px;border-radius:7px;white-space:nowrap;}
+.card.esp .badge{background:#7a5cc7;color:#fff;}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
-.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;}
-.desc{font-size:15px;color:#3E4044;margin-bottom:14px;}
-.coupon{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px dashed #C9B48A;background:#FBF8F1;border-radius:12px;padding:12px 12px 12px 16px;margin-bottom:12px;}
-.code{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.2px;overflow-wrap:anywhere;min-width:0;}
-.code small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:0;}
-.copy{flex:none;appearance:none;border:0;background:var(--ink);color:#F6F4EF;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;}
-.copy.ok{background:#3D6B4A;}
-.btn{display:block;text-align:center;text-decoration:none;background:var(--brass);color:#16130D;font-weight:700;font-size:16px;padding:15px 18px;border-radius:10px;}
-.btn:hover{background:var(--brass-2);}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--bg3);}
+.gallery img:only-child{grid-column:1/-1;aspect-ratio:4/3;object-position:center 45%;}
+.quote{font-family:var(--serif);font-style:italic;font-size:17px;color:#d9d4c7;margin-bottom:8px;line-height:1.4;}
+.desc{color:var(--muted);font-size:15.5px;margin-bottom:16px;}
+.coupon{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px dashed var(--gold);border-radius:12px;padding:12px 12px 12px 16px;margin-bottom:12px;background:rgba(232,176,58,.06);}
+.code{font-family:var(--display);font-size:clamp(15px,4.3vw,19px);letter-spacing:0;overflow-wrap:anywhere;min-width:0;}
+.code small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:0;margin-top:2px;}
+.copy{border:0;background:var(--text);color:#000;font-weight:700;font-size:14.5px;padding:11px 16px;border-radius:9px;cursor:pointer;flex:0 0 auto;}
+.copy.ok{background:var(--green,#7FE38A);}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--gold);color:#000;font-family:var(--display);font-size:17px;letter-spacing:.3px;text-transform:uppercase;padding:17px 16px;border-radius:12px;transition:background .15s;}
+.btn:hover{background:var(--gold2);}
+.card.esp .btn{background:#8d6be0;color:#fff;}
+.card.esp .btn:hover{background:#9f80ef;}
 
-.note{font-size:13px;color:var(--muted);margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line);}
-.partner{background:var(--ink);color:#EDEBE6;padding:44px 0 50px;margin-top:40px;}
-.partner h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,7vw,34px);line-height:1.12;color:#F6F4EF;margin-bottom:8px;}
-.partner p{color:#AEACA6;margin-bottom:20px;}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#F6F4EF;font-size:14px;padding:10px 16px;border-radius:10px;transition:.2s;z-index:30;pointer-events:none;}
-.toast.show{opacity:1;transform:translate(-50%,0);}
+/* shopee */
+.group{margin-bottom:26px;}
+.group h3{font-family:var(--display);font-weight:400;font-size:15px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);margin-bottom:12px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.item{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color .15s;}
+.item:hover{border-color:var(--gold);}
+.item .ph{background:#fff;aspect-ratio:1;}
+.item .ph img{width:100%;height:100%;object-fit:cover;}
+.item .tx{padding:11px 12px 13px;display:flex;flex-direction:column;flex:1;}
+.item .nm{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:5px;}
+.item .ds{font-size:13.5px;color:var(--muted);line-height:1.4;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.item .go{margin-top:auto;font-size:14px;font-weight:700;color:var(--gold);}
+.item .go span{border-bottom:1.5px solid var(--gold);}
+.item{position:relative;}
+.pill{position:absolute;top:8px;left:8px;background:var(--gold);color:#000;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:6px;}
+
+/* ponte pros guias */
+.ponte{margin:24px 0 8px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px 18px;}
+.ponte .quote{margin-bottom:6px;}
+.ponte h3{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;margin-bottom:8px;}
+.ponte p{color:var(--muted);font-size:15px;margin-bottom:14px;}
+.ponte .links{display:grid;gap:10px;}
+.ponte .links a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:700;font-size:15px;}
+.ponte .links a small{display:block;font-weight:400;color:var(--muted);font-size:13px;}
+.ponte .links a i{font-style:normal;color:var(--gold);font-weight:800;}
+
+.note{font-size:13px;color:var(--dim);margin:26px 0 0;line-height:1.5;}
+.partner{margin-top:34px;border-top:1px solid var(--line);padding:30px 0 40px;}
+.partner h2{font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;margin-bottom:6px;}
+.partner p{color:var(--muted);margin-bottom:14px;font-size:15px;}
+.partner a{display:inline-block;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;padding:12px 18px;border-radius:10px;}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--text);color:#000;font-weight:700;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:50;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.hide{display:none!important;}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
 </style>
+
 <!-- Prévia de link -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Código do Pai Forte">
@@ -117,51 +155,65 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </head>
 <body>
 
-<header class="top" id="topo">
+<header class="hero">
   <div class="wrap">
-    <div class="bar1"><span class="brand"><i></i>Código do Pai Forte</span><a href="/">Voltar ao site</a></div>
-    <h1>Achados do Pai</h1>
-    <p class="lead">O que eu uso de verdade com o Ravi. <b>Achados da Shopee</b> e <b>marcas parceiras com cupom</b>, testados aqui em casa.</p>
+    <div class="bar1"><span>Código do Pai Forte</span><a href="/?src=achados">Voltar ao site</a></div>
+    <h1>Achados <span>do Pai</span></h1>
+    <p class="lead">O que a gente usa de verdade aqui em casa, com o Ravi. <b>Marcas com cupom</b> e <b>achados da Shopee</b>, separados pelo que você precisa agora.</p>
+    <div class="steps">
+      <div><b>1. Escolhe</b>pelo filtro aqui embaixo</div>
+      <div><b>2. Copia</b>o cupom, se tiver</div>
+      <div><b>3. Compra</b>direto na loja</div>
+    </div>
   </div>
 </header>
 
 <nav class="fbar" aria-label="Filtrar achados"><div id="filters"></div></nav>
 
 <main>
-  <section class="sec" id="sec-shopee">
-    <div class="wrap">
-      <div class="sec-title"><h2>Achados da Shopee</h2><span id="count-shopee"></span></div>
-      <p class="intro">Coisas que fazem diferença na rotina aqui de casa, do brincar ao dormir.</p>
-      <div id="groups"></div>
-    </div>
-  </section>
-
   <section class="sec" id="sec-marcas">
     <div class="wrap">
-      <div class="sec-title"><h2>Marcas parceiras</h2><span id="count-marcas"></span></div>
-      <p class="intro">Toque em copiar e use o cupom no checkout.</p>
+      <div class="sec-title"><h2>Com <span>cupom</span></h2><span class="count" id="count-marcas"></span></div>
+      <p class="intro">Toca em copiar e cola no checkout. Em alguns, o link já aplica o desconto sozinho.</p>
       <div class="list" id="list"></div>
     </div>
   </section>
 
-  <div class="wrap"><p class="note">Alguns links são de afiliado ou parceria: você não paga nada a mais e ainda apoia o Código do Pai Forte. Só indico o que uso.</p></div>
+  <section class="sec" id="sec-shopee">
+    <div class="wrap">
+      <div class="sec-title"><h2>Achados da <span>Shopee</span></h2><span class="count" id="count-shopee"></span></div>
+      <p class="intro">Coisas que fizeram diferença aqui em casa, do brincar ao dormir. Toca no produto pra ver na Shopee.</p>
+      <div id="groups"></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="ponte">
+    <div class="ponte">
+      <p class="quote">“Brinquedo bom ajuda. Saber o que fazer com ele ajuda mais.”</p>
+      <h3>Pra usar junto com ele</h3>
+      <p>Os guias do Código do Pai Forte dizem o que fazer com o brinquedo na mão, fase por fase.</p>
+      <div class="links">
+        <a href="/brincar/?src=achados"><span>Brinca Comigo, Pai<small>Brincadeiras de conexão pela sua energia do dia</small></span><i>→</i></a>
+        <a href="/movimento/?src=achados"><span>Meu Filho em Movimento<small>Corpo, coordenação e equilíbrio, por idade</small></span><i>→</i></a>
+        <a href="/presente/?src=achados"><span>Começar de graça<small>Dois guias de presente pra você baixar</small></span><i>→</i></a>
+      </div>
+    </div>
+    <p class="note">Alguns links são de afiliado ou parceria: você não paga nada a mais e ainda apoia o Código do Pai Forte. Só indico o que uso.</p>
+  </div>
 </main>
 
 <section class="partner">
   <div class="wrap">
     <h2>Tem uma marca pra pais e filhos?</h2>
-    <p>Bora fazer parceria.</p>
-    <a class="btn" href="https://instagram.com/codigodopaiforte" target="_blank" rel="noopener">Falar no Instagram</a>
+    <p>Bora conversar sobre parceria.</p>
+    <a href="/parcerias/?src=achados">Ver o mídia kit</a>
   </div>
 </section>
 
 <div class="toast" id="toast">Cupom copiado ✓</div>
 
 <script>
-/* =====================================================
-   1) MARCAS PARCEIRAS — cada bloco { } é um card
-   fotos: nomes de FOTOS (fim do arquivo) ou caminho de imagem, ex. "/img/foto.jpg"
-   ===================================================== */
+/* Para editar: PARCERIAS = marcas com cupom (aba: cria um filtro só dela); SHOPEE = achados, grupo precisa existir em GRUPOS. */
 const PARCERIAS = [
   {
     nome: "Insider",
@@ -174,6 +226,19 @@ const PARCERIAS = [
     logo: "",
     fotos: ["insider1", "insider2"],
     destaque: true
+  },
+  {
+    nome: "Oiwhite",
+    aba: "Oiwhite",
+    categoria: "Sorriso & autocuidado",
+    descricao: "Pai também se cuida. É a mesma fita roxa que a gente usou no vídeo: 30 minutos, efeito na hora e sem peróxido. Pelo link o cupom de 15% já entra sozinho no carrinho.",
+    cupom: "PAIFORTE15",
+    beneficio: "15% OFF",
+    link: "https://oiwhite.com.br/discount/PAIFORTE15?redirect=/products/fita-clareadora-roxa-rx3",
+    botao: "Comprar na Oiwhite",
+    logo: "",
+    fotos: ["https://oiwhite.com.br/cdn/shop/files/260908_RX3_voltou.png?width=900"],
+    destaque: false
   },
   {
     nome: "Vemzo",
@@ -199,6 +264,7 @@ const IMG = "https://down-br.img.susercontent.com/file/";
 
 const SHOPEE = [
   // Brincar
+  { grupo:"Brincar", nome:"Tijolinhos Ecobrick (WSlate)", desc:"O kit dos tijolinhos do vídeo que vocês tanto perguntaram. Construção de verdade, com a mão na massa e sem tela.", foto:IMG+"br-11134207-81z1k-mi1q0iwzvfnqca_tn", link:"https://s.shopee.com.br/114x6h2r4q", novo:"Do vídeo" },
   { grupo:"Brincar", nome:"Blocos magnéticos 3D", desc:"Monta, desmonta e monta de novo. Horas de foco e criatividade sem tela.", foto:IMG+"br-11134207-820lo-mt3dvwf9i8ed96_tn", link:"https://s.shopee.com.br/LnfPPQglN" },
   { grupo:"Brincar", nome:"Mini monta-monta magnético", desc:"Versão compacta dos blocos. Cabe na mochila e salva viagem e restaurante.", foto:IMG+"br-11134207-820m2-mpn51yxa5wxu2e_tn", link:"https://s.shopee.com.br/6AlSM8mPSK" },
   { grupo:"Brincar", nome:"Bancada de ferramentas 3 em 1", desc:"Pra ele “consertar” a casa igual ao pai. Coordenação motora brincando.", foto:IMG+"sg-11134201-824ga-meah8tyvme4j30_tn", link:"https://s.shopee.com.br/5LCLMluH0U" },
@@ -230,67 +296,74 @@ const SHOPEE = [
 ];
 /* ===================================================== */
 
+
+/* ───────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 let atual = "Todos";
 
+function abas(){ return PARCERIAS.filter(p => p.aba).map(p => p.aba); }
 function filtros(){
   const f = ["Todos"];
   if (PARCERIAS.some(p => p.cupom)) f.push("Cupons");
-  return ["Todos"].concat(GRUPOS.filter(g => SHOPEE.some(s => s.grupo === g))).concat(f.slice(1));
+  return f.concat(abas(), GRUPOS.filter(g => SHOPEE.some(s => s.grupo === g)));
 }
 
 function render(){
+  const ehAba = abas().includes(atual);
   const marcas = PARCERIAS
-    .filter(p => atual === "Todos" || (atual === "Cupons" && p.cupom))
+    .filter(p => atual === "Todos" || (atual === "Cupons" && p.cupom) || p.aba === atual)
     .sort((a,b) => (b.destaque === true) - (a.destaque === true));
-  const grupos = GRUPOS.filter(g => atual === "Todos" || atual === g);
+  const grupos = (atual === "Cupons" || ehAba) ? [] : GRUPOS.filter(g => atual === "Todos" || atual === g);
 
-  $('sec-marcas').style.display = marcas.length ? '' : 'none';
-  $('sec-shopee').style.display = grupos.length ? '' : 'none';
+  $('sec-marcas').classList.toggle('hide', !marcas.length);
+  $('sec-shopee').classList.toggle('hide', !grupos.length);
   $('count-marcas').textContent = marcas.length + (marcas.length === 1 ? ' marca' : ' marcas');
   const nShopee = SHOPEE.filter(s => grupos.includes(s.grupo)).length;
   $('count-shopee').textContent = nShopee + ' produtos';
 
   $('list').innerHTML = marcas.map(p => `
-    <article class="card ${p.destaque ? 'destaque' : ''}">
+    <article class="card ${p.destaque ? 'destaque' : ''} ${p.aba ? 'esp' : ''}">
       <div class="head">
-        <div class="logo">${p.logo ? `<img src="${p.logo}" alt="${p.nome}">` : p.nome.charAt(0)}</div>
+        <div class="logo">${p.logo ? `<img src="${p.logo}" alt="">` : p.nome.charAt(0)}</div>
         <div><div class="name">${p.nome}</div><span class="tag">${p.categoria}</span></div>
         ${p.beneficio ? `<span class="badge">${p.beneficio}</span>` : ''}
       </div>
       ${p.fotos && p.fotos.length ? `<div class="gallery">${p.fotos.map(f => `<img src="${FOTOS[f] || f}" alt="${p.nome}" loading="lazy">`).join('')}</div>` : ''}
+      ${p.frase ? `<p class="quote">“${p.frase}”</p>` : ''}
       <p class="desc">${p.descricao}</p>
       ${p.cupom ? `
         <div class="coupon">
-          <div class="code">${p.cupom}<small>Use no checkout</small></div>
-          <button class="copy" data-code="${p.cupom}">Copiar</button>
+          <div class="code">${p.cupom}<small>Cupom pra usar no checkout</small></div>
+          <button class="copy" data-code="${p.cupom}" type="button">Copiar</button>
         </div>` : ''}
-      <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored">${p.botao} →</a>
+      <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored" data-out="${p.nome}">${p.botao}</a>
     </article>`).join('');
 
   $('groups').innerHTML = grupos.map(g => {
     const itens = SHOPEE.filter(s => s.grupo === g);
     if (!itens.length) return '';
     return `<div class="group"><h3>${g}</h3><div class="grid">${itens.map(s => `
-      <a class="item" href="${s.link}" target="_blank" rel="noopener sponsored">
-        <div class="thumb"><img src="${s.foto}" alt="${s.nome}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='🎁'"></div>
-        <div class="item-body">
-          <div class="item-name">${s.nome}</div>
-          <div class="item-desc">${s.desc}</div>
-          <div class="item-cta">Ver na Shopee →</div>
-        </div>
+      <a class="item" href="${s.link}" target="_blank" rel="noopener sponsored" data-out="${s.nome}">
+        ${s.novo ? `<span class="pill">${s.novo}</span>` : ''}
+        <div class="ph"><img src="${s.foto}" alt="${s.nome}" loading="lazy"></div>
+        <div class="tx"><div class="nm">${s.nome}</div><div class="ds">${s.desc}</div><div class="go"><span>Ver na Shopee</span> →</div></div>
       </a>`).join('')}</div></div>`;
   }).join('');
+
+  $('ponte').classList.toggle('hide', ehAba);
 }
 
 function renderFiltros(){
+  const esp = abas();
   $('filters').innerHTML = filtros()
-    .map(c => `<button class="chip ${c === atual ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('');
+    .map(c => `<button type="button" class="chip ${c === atual ? 'on' : ''} ${esp.includes(c) ? 'esp' : ''}" data-cat="${c}">${c}</button>`).join('');
 }
 
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if(!b) return;
   atual = b.dataset.cat; renderFiltros(); render();
+  const alvo = $('sec-marcas').classList.contains('hide') ? $('sec-shopee') : $('sec-marcas');
+  window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
 });
 
 $('list').addEventListener('click', async e => {
@@ -300,11 +373,20 @@ $('list').addEventListener('click', async e => {
   catch { const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
   b.textContent = 'Copiado ✓'; b.classList.add('ok'); $('toast').classList.add('show');
   setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); $('toast').classList.remove('show'); }, 1800);
+  try { if (window.fbq) fbq('trackCustom', 'CupomCopiado', { marca: code }); } catch(x){}
 });
 
-document.addEventListener('DOMContentLoaded', () => { renderFiltros(); render(); });
-</script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-out]'); if(!a) return;
+  try { if (window.fbq) fbq('trackCustom', 'AchadoClique', { item: a.dataset.out }); } catch(x){}
+});
 
+document.addEventListener('DOMContentLoaded', () => {
+  const q = new URLSearchParams(location.search).get('aba');
+  if (q && filtros().includes(q)) atual = q;
+  renderFiltros(); render();
+});
+</script>
 <script>
 /* Fotos das marcas parceiras (embutidas). Para trocar: use fotos: ["/img/arquivo.jpg"] no card. */
 const FOTOS = {
