@@ -159,26 +159,26 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wrap">
     <div class="bar1"><span>Código do Pai Forte</span><a href="/?src=achados">Voltar ao site</a></div>
     <h1>Achados <span>do Pai</span></h1>
-    <p class="lead">O que a gente usa de verdade aqui em casa, com o Ravi. <b>Marcas com cupom</b> e <b>achados da Shopee</b>, separados pelo que você precisa agora.</p>
+    <p class="lead">O que a gente usa de verdade aqui em casa, com o Ravi. <b>Achados da Shopee</b> e <b>marcas com desconto</b>, separados pelo que você precisa agora.</p>
   </div>
 </header>
 
 <nav class="fbar" aria-label="Filtrar achados"><div id="filters"></div></nav>
 
 <main>
-  <section class="sec" id="sec-marcas">
-    <div class="wrap">
-      <div class="sec-title"><h2>Com <span>cupom</span></h2><span class="count" id="count-marcas"></span></div>
-      <p class="intro">Toca em copiar e cola no checkout. Em alguns, o link já aplica o desconto sozinho.</p>
-      <div class="list" id="list"></div>
-    </div>
-  </section>
-
   <section class="sec" id="sec-shopee">
     <div class="wrap">
       <div class="sec-title"><h2>Achados da <span>Shopee</span></h2><span class="count" id="count-shopee"></span></div>
       <p class="intro">Coisas que fizeram diferença aqui em casa, do brincar ao dormir. Toca no produto pra ver na Shopee.</p>
       <div id="groups"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-marcas">
+    <div class="wrap">
+      <div class="sec-title"><h2>Marcas com <span>desconto</span></h2><span class="count" id="count-marcas"></span></div>
+      <p class="intro">Toca no botão da marca e o desconto já entra sozinho no carrinho.</p>
+      <div class="list" id="list"></div>
     </div>
   </section>
 
@@ -289,7 +289,7 @@ function abas(){ return PARCERIAS.filter(p => p.aba).map(p => p.aba); }
 function filtros(){
   const f = ["Todos"];
   if (PARCERIAS.some(p => p.cupom)) f.push("Cupons");
-  return f.concat(abas(), GRUPOS.filter(g => SHOPEE.some(s => s.grupo === g)));
+  return ["Todos"].concat(abas(), GRUPOS.filter(g => SHOPEE.some(s => s.grupo === g)), f.slice(1));
 }
 
 function render(){
@@ -315,12 +315,7 @@ function render(){
       ${p.fotos && p.fotos.length ? `<div class="gallery">${p.fotos.map(f => `<img src="${FOTOS[f] || f}" alt="${p.nome}" loading="lazy">`).join('')}</div>` : ''}
       ${p.frase ? `<p class="quote">“${p.frase}”</p>` : ''}
       <p class="desc">${p.descricao}</p>
-      ${p.cupom ? `
-        <div class="coupon">
-          <div class="code">${p.cupom}<small>Cupom pra usar no checkout</small></div>
-          <button class="copy" data-code="${p.cupom}" type="button">Copiar</button>
-        </div>` : ''}
-      <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored" data-out="${p.nome}">${p.botao}</a>
+            <a class="btn" href="${p.link}" target="_blank" rel="noopener sponsored" data-out="${p.nome}">${p.botao}</a>
     </article>`).join('');
 
   $('groups').innerHTML = grupos.map(g => {
@@ -346,7 +341,7 @@ function renderFiltros(){
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if(!b) return;
   atual = b.dataset.cat; renderFiltros(); render();
-  const alvo = $('sec-marcas').classList.contains('hide') ? $('sec-shopee') : $('sec-marcas');
+  const alvo = $('sec-shopee').classList.contains('hide') ? $('sec-marcas') : $('sec-shopee');
   window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
 });
 
